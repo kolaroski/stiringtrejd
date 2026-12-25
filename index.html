@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стиринг Трејд · Авто делови, масла и алат</title>
+<meta name="description" content="Стиринг Трејд: увозник и дистрибутер на авто делови, масла, адитиви и алат. Брендовите што ги застапуваме и нивните официјални страници.">
+<link rel="icon" type="image/png" href="assets/stiring-logo.png">
+<style>
+  :root {
+    --plum: #8c004c;
+    --plum-deep: #5e0033;
+    --bg: #f6f3f1;
+    --surface: #ffffff;
+    --ink: #1d1a1b;
+    --muted: #6b6366;
+    --line: #e4dedb;
+    --tile: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --plum: #e0669f;
+      --plum-deep: #8c004c;
+      --bg: #151213;
+      --surface: #1f1b1c;
+      --ink: #f3eeee;
+      --muted: #a79da0;
+      --line: #322c2e;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 "Segoe UI", system-ui, -apple-system, "Noto Sans", Roboto, Arial, sans-serif;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  header .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding-top: 20px; padding-bottom: 20px;
+  }
+  .brandmark { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brandmark img { width: 46px; height: auto; display: block; }
+  .header-actions { display: flex; align-items: center; gap: 12px; }
+  .find-part {
+    background: var(--plum-deep); color: #fff; text-decoration: none; font-weight: 600;
+    font-size: .9rem; padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+  }
+  .find-part::after { content: " \2197"; }
+  .find-part:hover { filter: brightness(1.2); }
+  .find-part:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
+  @media (max-width: 520px) {
+    .brandmark b { display: none; }
+    .find-part { padding: 7px 12px; font-size: .85rem; }
+  }
+  .brandmark b { font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; }
+  .lang {
+    display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+    background: var(--surface);
+  }
+  .lang button {
+    border: 0; background: none; color: var(--muted); font: inherit; font-size: .85rem;
+    font-weight: 600; padding: 6px 14px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--plum-deep); color: #fff; }
+  .lang button:focus-visible, .card:focus-visible, .cta:focus-visible {
+    outline: 3px solid var(--plum); outline-offset: 2px;
+  }
+
+  .hero { padding: 56px 0 44px; }
+  .hero p.kicker {
+    margin: 0 0 14px; color: var(--plum); font-weight: 700; font-size: .82rem;
+    letter-spacing: .16em; text-transform: uppercase;
+  }
+  .hero h1 {
+    margin: 0; max-width: 18ch; font-size: clamp(2.1rem, 5.2vw, 3.7rem);
+    line-height: 1.06; letter-spacing: -.02em; text-wrap: balance;
+  }
+  .hero p.lead { margin: 20px 0 0; max-width: 58ch; color: var(--muted); font-size: 1.1rem; }
+
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    border-top: 1px solid var(--line); padding-top: 22px; margin-bottom: 20px;
+  }
+  .section-head h2 { margin: 0; font-size: 1.05rem; letter-spacing: .04em; text-transform: uppercase; }
+  .section-head span { color: var(--muted); font-size: .9rem; }
+
+  .grid {
+    display: grid; gap: 16px; padding: 0; margin: 0; list-style: none;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+  .grid > li { min-width: 0; }
+  .card {
+    display: flex; flex-direction: column; height: 100%;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; text-decoration: none;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--plum); box-shadow: 0 10px 24px rgba(60, 0, 32, .12); }
+  .logo {
+    height: 132px; display: grid; place-items: center; padding: 26px 32px;
+    background: var(--tile); border-bottom: 1px solid var(--line);
+  }
+  .logo.dark { background: #1b1b1d; }
+  .logo img { max-width: 100%; max-height: 80px; width: auto; height: auto; display: block; }
+  .logo img.wide { width: 100%; max-width: 190px; }
+  .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .body .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .body h3 { margin: 0; font-size: 1.05rem; }
+  .country { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+  .body p { margin: 0; color: var(--muted); font-size: .92rem; }
+  .site { margin-top: auto; padding-top: 10px; color: var(--plum); font-weight: 600; font-size: .88rem; }
+  .site::after { content: " \2197"; }
+
+
+  .contact { margin-top: 56px; scroll-margin-top: 16px; }
+  .contact-grid { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 24px; align-items: stretch; }
+  .contact dl { margin: 0; display: grid; gap: 18px; align-content: start; }
+  .contact dt { color: var(--muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+  .contact dd { margin: 2px 0 0; font-size: 1.2rem; font-weight: 600; overflow-wrap: anywhere; }
+  .contact dd a { text-decoration: none; }
+  .contact dd a:hover { color: var(--plum); }
+  .contact dd a.maplink { color: var(--plum); font-size: 1rem; }
+  .contact dd a.maplink::after { content: " \2197"; }
+  .map { width: 100%; height: 100%; min-height: 300px; border: 1px solid var(--line); border-radius: 14px; display: block; }
+  .nav-link { text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--ink); }
+  .nav-link:hover { color: var(--plum); }
+  @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .contact dd { font-size: 1.05rem; } }
+  footer { margin-top: 64px; border-top: 1px solid var(--line); }
+  footer .wrap {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px;
+    padding-top: 24px; padding-bottom: 36px; color: var(--muted); font-size: .85rem;
+  }
+  footer p { margin: 0; max-width: 70ch; }
+
+  @media (max-width: 520px) {
+    .hero { padding: 32px 0 30px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .site { overflow-wrap: anywhere; }
+    .card.cta { padding: 16px 12px; }
+    .logo { height: 96px; padding: 18px; }
+    .body { padding: 12px; }
+    .body .top { flex-direction: column; gap: 0; }
+    .section-head span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brandmark" href="./">
+      <img src="assets/stiring-logo.png" alt="">
+      <b data-en="Stiring Trejd">Стиринг Трејд</b>
+    </a>
+    <div class="header-actions">
+      <a class="nav-link" href="#contact" data-en="Contact">Контакт</a>
+      <a class="find-part" href="https://stiringtrejd.partsshop.mk/" target="_blank" rel="noopener" data-en="Looking for a part?">Барате дел?</a>
+    <div class="lang" role="group" aria-label="Јазик / Language">
+      <button type="button" data-lang="mk" aria-pressed="true">МК</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker" data-en="Importer and distributor">Увозник и дистрибутер</p>
+    <h1 data-en="Auto parts, oils and tools from makers we trust.">Авто делови, масла и алат од производители на кои им веруваме.</h1>
+    <p class="lead" data-en="Stiring Trejd brings fourteen European and international brands to workshops and parts shops across North Macedonia. Pick a brand to visit its official website.">Стиринг Трејд носи четиринаесет европски и светски брендови до сервисите и продавниците за авто делови низ Македонија. Изберете бренд за да ја отворите неговата официјална страница.</p>
+  </section>
+
+  <section aria-labelledby="brands">
+    <div class="section-head">
+      <h2 id="brands" data-en="Our brands">Нашите брендови</h2>
+      <span data-en="Links open the manufacturer's official site">Линковите водат до официјалната страница на производителот</span>
+    </div>
+
+    <ul class="grid">
+      <li><a class="card" href="https://www.avista-lubes.de/" target="_blank" rel="noopener">
+        <div class="logo"><img class="wide" src="assets/logos/avista.svg" alt="AVISTA"></div>
+        <div class="body">
+          <div class="top"><h3>AVISTA</h3><span class="country" data-en="Germany">Германија</span></div>
+          <p data-en="Engine oils and lubricants, made in Germany.">Моторни масла и мазива, произведени во Германија.</p>
+          <span class="site">avista-lubes.de</span>
+        </div></a></li>
+
+      <li><a class="card" href="https://birth.it/" target="_blank" rel="noopener">
+        <div class="logo"><img src="assets/logos/birth.png" alt="Original Birth"></div>
+        <div class="body">
+          <div class="top"><h3>Original Birth</h3><span class="country" data-en="Italy">Италија</span></div>
+          <p data-en="Suspension, steering, engine mounts and rubber-to-metal parts.">Делови за трап и управување, носачи на мотор и гумено-метални делови.</p>
+          <span class="site">birth.it</span>
+        </div></a></li>
+
+      <li><a class="card" href="https://jbmcamp.com/" target="_blank" rel="noopener">
+        <div class="logo"><img src="assets/logos/jbm.png" alt="JBM"></div>
+        <div class="body">
+          <div class="top"><h3>JBM</h3><span class="country" data-en="Spain">Шпанија</span></div>
+          <p data-en="Professional tools and workshop equipment.">Професионален алат и опрема за сервиси.</p>
+          <span class="site">jbmcamp.com</span>
+        </div></a></li>
+
+      <li><a class="card" href="https://danahercn.com/" target="_blank" rel="noopener">
+        <div class="logo"><img class="wide" src="assets/logos/danaher.svg" alt="Danaher"></div>
+        <div class="body">
+          <div class="top"><h3>Danaher</h3><span class="country" data-en="China">Кина</span></div>
+          <p data-en="Brake discs, drums and pads.">Кочни дискови, барабани и плочки.</p>
+          <span class="site">danahercn.com</span>
+        </div></a></li>
+
+      <li><a class="card" href="https://febest.eu/" target="_blank" rel="noopener">
+        <div class="logo"><img src="assets/logos/febest.svg" alt="Febest"></div>
+        <div class="body">
+          <div class="top"><h3>Febest</h3><span class="country" data-en="Germany">Германија</span></div>
+          <p data-en="Rubber-to-metal and chassis parts, strong on Japanese and Korean cars.">Гумено-метални делови и делови за трап, особено за јапонски и корејски возила.</p>
+          <span class="site">febest.eu</span>
+        </div></a></li>
+
+      <li><a class="card" href="https://www.metalcaucho.com/" target="_blank" rel="noopener">
+        <div class="logo"><img src="assets/logos/metalcaucho.png" alt="Metalcaucho"></div>
+        <div class="body">
+          <div class="top"><h3>Metalcaucho</h3><span class="country" data-en="Spain">Шпанија</span></div>
+          <p data-en="Rubber and metal parts for engine, cooling and chassis.">Гумени и метални делови за мотор, ладење и трап.</p>
+          <span class="site">metalcaucho.com</span>
+        </div></a></li>
+
+      <li><a class="card" href="https://www.dys-sl.com/en/" target="_blank" rel="noopener">
+        <div class="logo"><img src="assets/logos/dys.svg" alt="DYS"></div>
+        <div class="body">
+          <div class="top"><h3>DYS</h3><span class="country" data-en="Spain">Шпанија</span></div>
+          <p data-en="Ball joints, suspension arms, bushings and stabiliser links.">Топчести зглобови, рамена, чаури и стабилизатори.</p>
+          <span class="site">dys-sl.com</span>
+        </div></a></li>
+
+      <li><a class="card" href="https://www.miracarparts.com/" target="_blank" rel="noopener">
+        <div class="logo"><img src="assets/logos/mira.png" alt="MI.R.A."></div>
+        <div class="body">
+          <div class="top"><h3>MI.R.A.</h3><span class="country" data-en="Italy">Италија</span></div>
+          <p data-en="A wide spare parts range: cables, bearings, boots, oil sumps and more.">Широка програма резервни делови: сајли, лежишта, манжетни, картери и друго.</p>
+          <span class="site">miracarparts.com</span>
+        </div></a></li>
+
+      <li><a class="card" href="https://www.alfaeparts.com/" target="_blank" rel="noopener">
+        <div class="logo"><img src="assets/logos/alfa-e-parts.png" alt="Alfa e-Parts"></div>
+        <div class="body">
+          <div class="top"><h3>Alfa e-Parts</h3><span class="country" data-en="Spain">Шпанија</span></div>
+          <p data-en="Electrical parts, sensors, engine management and cooling.">Електрика, сензори, управување на мотор и ладење.</p>
+          <span class="site">alfaeparts.com</span>
+        </div></a></li>
+
+      <li><a class="card" href="https://www.sigmauto.com/" target="_blank" rel="noopener">
+        <div class="logo dark"><img class="wide" src="assets/logos/sigmauto.png" alt="Sigmauto"></div>
+        <div class="body">
+          <div class="top"><h3>Sigmauto</h3><span class="country" data-en="Italy">Италија</span></div>
+          <p data-en="Braking parts: pads, discs, shoes, drums and cylinders.">Кочен систем: плочки, дискови, пакни, барабани и цилиндри.</p>
+          <span class="site">sigmauto.com</span>
+        </div></a></li>
+
+      <li><a class="card" href="https://www.warmup.eu.com/" target="_blank" rel="noopener">
+        <div class="logo"><img src="assets/logos/warmup.png" alt="Warm Up"></div>
+        <div class="body">
+          <div class="top"><h3>Warm Up</h3><span class="country" data-en="France">Франција</span></div>
+          <p data-en="Additives and treatments for engines and gearboxes.">Адитиви и третмани за мотор и менувач.</p>
+          <span class="site">warmup.eu.com</span>
+        </div></a></li>
+
+      <li><a class="card" href="https://www.toplight-italia.com/en/" target="_blank" rel="noopener">
+        <div class="logo"><img src="assets/logos/toplight.png" alt="TopLight"></div>
+        <div class="body">
+          <div class="top"><h3>TopLight</h3><span class="country" data-en="Italy">Италија</span></div>
+          <p data-en="Wiper blades and vehicle lighting.">Метлички за брисачи и осветлување за возила.</p>
+          <span class="site">toplight-italia.com</span>
+        </div></a></li>
+
+      <li><a class="card" href="https://www.bremsi.com/p/filtrazione.htm" target="_blank" rel="noopener">
+        <div class="logo dark"><img class="wide" src="assets/logos/bremsi.png" alt="Bremsi"></div>
+        <div class="body">
+          <div class="top"><h3>Bremsi</h3><span class="country" data-en="Italy">Италија</span></div>
+          <p data-en="Filters: oil, fuel, air and cabin.">Филтри: за масло, гориво, воздух и кабина.</p>
+          <span class="site">bremsi.com</span>
+        </div></a></li>
+
+      <li><a class="card" href="https://www.ath-heinl.com/" target="_blank" rel="noopener">
+        <div class="logo dark"><img class="wide" src="assets/logos/ath-heinl.svg" alt="ATH-Heinl"></div>
+        <div class="body">
+          <div class="top"><h3>ATH-Heinl</h3><span class="country" data-en="Germany">Германија</span></div>
+          <p data-en="Workshop equipment, vehicle lifts and tyre service machines.">Опрема за сервиси, дигалки за возила и машини за вулканизери.</p>
+          <span class="site">ath-heinl.com</span>
+        </div></a></li>
+    </ul>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="section-head">
+      <h2 id="contact-h" data-en="Contact">Контакт</h2>
+    </div>
+    <div class="contact-grid">
+      <dl>
+        <div><dt data-en="Phone">Телефон</dt><dd><a href="tel:+38923109258">02/3109-258</a></dd></div>
+        <div><dt data-en="Mobile">Мобилен</dt><dd><a href="tel:+38975268436">075/268-436</a></dd></div>
+        <div><dt data-en="E-mail">Е-пошта</dt><dd><a href="mailto:contact@stiringtrejd.com.mk">contact@stiringtrejd.com.mk</a></dd></div>
+        <div><dt data-en="Location">Локација</dt><dd><a class="maplink" href="https://www.google.com/maps?ll=41.998315,21.459908&amp;z=15&amp;t=m&amp;hl=en&amp;gl=MK&amp;mapclient=embed&amp;cid=15997688993639917444" target="_blank" rel="noopener" data-en="Open in Google Maps">Отвори во Google Maps</a></dd></div>
+      </dl>
+      <iframe class="map" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?cid=15997688993639917444&amp;z=15&amp;hl=mk&amp;output=embed"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="year">2026</span> <span data-en="Stiring Trejd">Стиринг Трејд</span></p>
+    <p data-en="All brand names and logos belong to their respective owners and are shown to identify the products we distribute.">Сите имиња и логоа на брендовите се сопственост на нивните иматели и се прикажани за да ги означат производите што ги дистрибуираме.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var nodes = document.querySelectorAll('[data-en]');
+    nodes.forEach(function (n) { n.dataset.mk = n.textContent; });
+    var titles = {
+      mk: document.title,
+      en: 'Stiring Trejd · Auto parts, oils and tools'
+    };
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.title = titles[lang];
+      nodes.forEach(function (n) { n.textContent = n.dataset[lang]; });
+      document.querySelectorAll('.lang button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+      });
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.dataset.lang); });
+    });
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (saved === 'en') setLang('en');
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
